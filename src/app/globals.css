@@ -1,26 +1,324 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand & Accent */
+  --primary: #e60012;
+  --signal: #f68d1f;
+  --amber: #ecab37;
+  --nav-gold: #e48600;
+
+  /* Surfaces */
+  --canvas: #7a8aba;
+  --periwinkle: #8ba1d4;
+  --sky: #9fbee7;
+  --lavender: #acace7;
+  --ice: #c0d5e6;
+  --chrome-indigo: #3d4f97;
+  --muted-indigo: #60619c;
+  --platinum: #dedede;
+  --surface: #ffffff;
+  --carbon: #21242e;
+
+  /* Semantic / Page Accents */
+  --systems-teal: #206479;
+  --games-red: #a7282b;
+
+  /* Bevel highlights */
+  --bevel-light: #b9c9ef;
+  --bevel-dark: #3d4f97;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--canvas);
+  --color-foreground: var(--carbon);
+  --font-sans: Arial, Helvetica, var(--font-noto-sans-kr), sans-serif;
+  --font-display: var(--font-display), "Arial Black", Arial, sans-serif;
+  --font-pixel: var(--font-pixel), "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #4f5f96;
+  background-image:
+    linear-gradient(180deg, rgba(122, 138, 186, 0.9) 0%, rgba(61, 79, 151, 0.95) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--carbon);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Carbon halftone dot-matrix slab */
+.slab-carbon {
+  background-color: var(--carbon);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Brushed periwinkle plate (Level 1) */
+.plate {
+  background-color: var(--canvas);
+  border-top: 2px solid var(--bevel-light);
+  border-left: 2px solid var(--bevel-light);
+  border-right: 2px solid var(--bevel-dark);
+  border-bottom: 2px solid var(--bevel-dark);
+}
+
+.plate-light {
+  background-color: var(--periwinkle);
+  border-top: 2px solid #c9d8f8;
+  border-left: 2px solid #c9d8f8;
+  border-right: 2px solid var(--bevel-dark);
+  border-bottom: 2px solid var(--bevel-dark);
+}
+
+/* Recessed inset surface (Level 0) */
+.plate-inset {
+  border-top: 2px solid var(--bevel-dark);
+  border-left: 2px solid var(--bevel-dark);
+  border-right: 2px solid var(--bevel-light);
+  border-bottom: 2px solid var(--bevel-light);
+}
+
+/* Chamfered 45° corners */
+.chamfer-chassis {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+.chamfer-chassis-inner {
+  clip-path: polygon(
+    13px 0,
+    calc(100% - 13px) 0,
+    100% 13px,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    13px 100%,
+    0 calc(100% - 13px),
+    0 13px
+  );
+}
+
+.chamfer-hero {
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+}
+
+.chamfer-hero-inner {
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% calc(100% - 11px),
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
+}
+
+.chamfer-footer {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+/* Raised utility chips (Level 2) */
+.chip-amber {
+  background-color: var(--amber);
+  color: var(--carbon);
+  border-top: 2px solid #fbe09c;
+  border-left: 2px solid #fbe09c;
+  border-right: 2px solid #9e6b12;
+  border-bottom: 2px solid #9e6b12;
+}
+
+.chip-amber:active {
+  background-color: var(--nav-gold);
+  border-top-color: #8f5c00;
+  border-left-color: #8f5c00;
+  border-right-color: #fbe09c;
+  border-bottom-color: #fbe09c;
+}
+
+.chip-signal {
+  background-color: var(--signal);
+  color: #ffffff;
+  border-top: 2px solid #ffc078;
+  border-left: 2px solid #ffc078;
+  border-right: 2px solid #a65005;
+  border-bottom: 2px solid #a65005;
+}
+
+.chip-signal:active {
+  border-top-color: #8f4200;
+  border-left-color: #8f4200;
+  border-right-color: #ffc078;
+  border-bottom-color: #ffc078;
+}
+
+/* Carbon command button */
+.cmd-btn {
+  background-color: var(--carbon);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+  color: #ffffff;
+  border-top: 1px solid #4a5166;
+  border-left: 1px solid #4a5166;
+  border-right: 2px solid #101218;
+  border-bottom: 2px solid #101218;
+}
+
+.cmd-btn:hover {
+  background-color: #2b3040;
+}
+
+/* Box-art outlined display wordmark (solid filled text-shadow — no hollow Korean stroke artifacts) */
+.wordmark-outline {
+  font-family: var(--font-display), var(--font-noto-sans-kr), sans-serif;
+  font-weight: 900;
+  color: #ffffff;
+  font-style: italic;
+  text-shadow:
+    -2px -2px 0 var(--carbon),
+     2px -2px 0 var(--carbon),
+    -2px  2px 0 var(--carbon),
+     2px  2px 0 var(--carbon),
+     0px -2px 0 var(--carbon),
+     0px  2px 0 var(--carbon),
+    -2px  0px 0 var(--carbon),
+     2px  0px 0 var(--carbon),
+     4px  4px 0 var(--carbon),
+     5px  5px 0 var(--carbon);
+}
+
+.wordmark-outline-sm {
+  font-family: var(--font-display), var(--font-noto-sans-kr), sans-serif;
+  font-weight: 900;
+  color: #ffffff;
+  font-style: italic;
+  text-shadow:
+    -1.5px -1.5px 0 var(--carbon),
+     1.5px -1.5px 0 var(--carbon),
+    -1.5px  1.5px 0 var(--carbon),
+     1.5px  1.5px 0 var(--carbon),
+     0px   -1.5px 0 var(--carbon),
+     0px    1.5px 0 var(--carbon),
+    -1.5px  0px   0 var(--carbon),
+     1.5px  0px   0 var(--carbon),
+     3px    3px   0 var(--carbon);
+}
+
+/* Dotted Y2K hairline divider */
+.dotted-rule {
+  border-top: 1px dotted var(--muted-indigo);
+}
+
+/* Hero atmospheric backdrops */
+.hero-lavender {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    repeating-linear-gradient(
+      -25deg,
+      rgba(61, 79, 151, 0.14) 0px,
+      rgba(61, 79, 151, 0.14) 6px,
+      transparent 6px,
+      transparent 16px
+    ),
+    linear-gradient(135deg, #c0c6f2 0%, #acace7 52%, #8a95d4 100%);
+}
+
+.tile-teal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, #2b829c 0%, #206479 100%);
+}
+
+.tile-red {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 4px,
+      transparent 4px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, #cc383c 0%, #a7282b 100%);
+}
+
+.tile-indigo {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #566ac0 0%, #3d4f97 100%);
+  background-size: 8px 8px, 100% 100%;
+}
+
+.tile-carbon {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(246, 141, 31, 0.14) 0px,
+      rgba(246, 141, 31, 0.14) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(135deg, #323747 0%, #21242e 100%);
+}
+
+/* Micro bitmap label voice */
+.font-pixel-ui {
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* Vertical left rail rotated text */
+.vertical-tab-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
